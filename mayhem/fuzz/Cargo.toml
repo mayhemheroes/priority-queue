@@ -1,0 +1,24 @@
+[package]
+name = "priority-queue-mayhem-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# priority-queue is a library crate; the harness drives its PUBLIC API
+# (PriorityQueue / DoublePriorityQueue push + into_sorted_iter).
+[dependencies]
+libfuzzer-sys = "0.4"
+priority-queue = { path = "../.." }
+
+# Standalone fuzz crate, not part of any parent workspace.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "prio-queue-fuzz"
+path = "fuzz_targets/prio-queue-fuzz.rs"
+test = false
+doc = false

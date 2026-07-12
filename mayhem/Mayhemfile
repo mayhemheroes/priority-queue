@@ -1,0 +1,15 @@
+# priority-queue in-process libFuzzer target (cargo-fuzz / libfuzzer-sys).
+# Harness ported unchanged from the original fork (fuzz/fuzz_targets/prio-queue-fuzz.rs).
+project: mayhemheroes/priority-queue
+target: prio-queue-fuzz
+image: mayhemheroes/priority-queue:latest
+
+cmds:
+  - cmd: /mayhem/prio-queue-fuzz
+    libfuzzer: true
+
+# Benign seed corpus (spec §9), two-entry sanctioned form: server-accumulated tar +
+# the canonical per-target local path.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/prio-queue-fuzz/testsuite
